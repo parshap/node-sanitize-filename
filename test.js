@@ -119,6 +119,36 @@ test("superscript Windows device names", function(t) {
   t.end();
 });
 
+test("reserved filename in Windows with spaces before the extension", function(t) {
+  ["con .txt", "NUL  .tar.gz", "COM1 .", "lpt\u00b9 .txt"].forEach(function(name) {
+    t.equal(sanitize(name), "");
+    t.equal(sanitize(name, REPLACEMENT_OPTS), "_");
+  });
+  ["con x.txt", "con x", " con.txt", "con\u00a0.txt"].forEach(function(name) {
+    t.equal(sanitize(name), name);
+  });
+  t.end();
+});
+
+test("reserved filename in Windows with line separators in the extension", function(t) {
+  ["con.\u2028txt", "nul.a\u2029b"].forEach(function(name) {
+    t.equal(sanitize(name), "");
+    t.equal(sanitize(name, REPLACEMENT_OPTS), "_");
+  });
+  t.end();
+});
+
+test("console device names", function(t) {
+  ["CONIN$", "conout$", "CONIN$.txt", "conout$ .txt"].forEach(function(name) {
+    t.equal(sanitize(name), "");
+    t.equal(sanitize(name, REPLACEMENT_OPTS), "_");
+  });
+  ["conin", "conout.txt", "conin$x", "xconout$"].forEach(function(name) {
+    t.equal(sanitize(name), name);
+  });
+  t.end();
+});
+
 test("reserved filename in Windows with replacement", function(t) {
   t.equal(sanitize("con", REPLACEMENT_OPTS), "_");
   t.equal(sanitize("COM1", REPLACEMENT_OPTS), "_");

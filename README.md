@@ -35,8 +35,8 @@ var filename = sanitize(UNSAFE_USER_INPUT);
  * Trailing periods and spaces ([for Windows][windows trailing])
  * Windows reserved filenames (`CON`, `PRN`, `AUX`, `NUL`, `COM1`,
    `COM2`, `COM3`, `COM4`, `COM5`, `COM6`, `COM7`, `COM8`, `COM9`,
-   `LPT1`, `LPT2`, `LPT3`, `LPT4`, `LPT5`, `LPT6`, `LPT7`, `LPT8`, and
-   `LPT9`)
+   `LPT1`, `LPT2`, `LPT3`, `LPT4`, `LPT5`, `LPT6`, `LPT7`, `LPT8`, `LPT9`,
+   `CONIN$`, and `CONOUT$`)
 
 [control characters]: https://en.wikipedia.org/wiki/C0_and_C1_control_codes
 [reserved characters]: https://kb.acronis.com/content/39790
